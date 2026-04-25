@@ -20,17 +20,16 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|gif|svg|webp|mp3|wav|pdf/;
-  const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-  const mimetype = allowedTypes.test(file.mimetype) || 
-    file.mimetype === 'image/svg+xml' ||
-    file.mimetype === 'audio/mpeg' ||
-    file.mimetype === 'application/pdf';
-  
+  const allowedExts = /\.jpe?g|\.png|\.gif|\.svg|\.webp|\.mp3|\.wav|\.pdf$/i;
+  const allowedMimes = /^(image\/(jpeg|png|gif|svg\+xml|webp)|audio\/(mpeg|wav|mp3)|application\/pdf)$/i;
+
+  const extname = allowedExts.test(path.extname(file.originalname));
+  const mimetype = allowedMimes.test(file.mimetype);
+
   if (extname && mimetype) {
     return cb(null, true);
   } else {
-    cb(new Error('Only images, audio, and PDF files are allowed'));
+    cb(new Error('Only images (jpg, png, gif, svg, webp), audio (mp3, wav), and PDF files are allowed'));
   }
 };
 

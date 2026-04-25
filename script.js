@@ -3,6 +3,12 @@
 ======================================== */
 const API_BASE = 'http://localhost:3000/api';
 
+function resolveUrl(url) {
+  if (!url) return url;
+  if (url.startsWith('/uploads/')) return `http://localhost:3000${url}`;
+  return url;
+}
+
 async function apiGet(endpoint) {
   try {
     const res = await fetch(`${API_BASE}${endpoint}`);
@@ -132,7 +138,7 @@ function renderHero() {
   if (nameEl) nameEl.textContent = state.hero.name;
   if (subtitleEl) subtitleEl.textContent = state.hero.subtitle;
   if (gpaEl) gpaEl.textContent = state.hero.gpa;
-  if (photoEl) photoEl.src = state.hero.photo_url;
+  if (photoEl) photoEl.src = resolveUrl(state.hero.photo_url);
 
   if (state.hero.typing_phrases && Array.isArray(state.hero.typing_phrases) && typingText) {
     phrases.length = 0;
@@ -146,7 +152,7 @@ function renderSkills() {
 
   container.innerHTML = state.skills.map(skill => `
     <div class="tech-icon" title="${skill.name}">
-      <img src="${skill.icon_url}" alt="${skill.name}" />
+      <img src="${resolveUrl(skill.icon_url)}" alt="${skill.name}" />
     </div>
   `).join('');
 }
@@ -158,7 +164,7 @@ function renderProjects() {
   container.innerHTML = state.projects.map((project, i) => `
     <div class="bounce-card card-${i}" data-index="${i}" data-project="${project.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}">
       <div class="card-image">
-        <img src="${project.image_url}" alt="${project.title}" />
+        <img src="${resolveUrl(project.image_url)}" alt="${project.title}" />
       </div>
       <div class="card-content">
         <h3>${project.title}</h3>
@@ -210,7 +216,7 @@ function renderHobbies() {
   container.innerHTML = state.hobbies.map((hobby, i) => `
     <div class="hobby-card hobby-${i}" data-index="${i}">
       <div class="hobby-card-image">
-        <img src="${hobby.image_url}" alt="${hobby.title}" />
+        <img src="${resolveUrl(hobby.image_url)}" alt="${hobby.title}" />
       </div>
       <div class="hobby-card-content">
         <h3>${hobby.title}</h3>
@@ -238,7 +244,7 @@ function renderMusic() {
 
   if (songTitle) songTitle.textContent = state.music.artist || 'Beethoven';
   if (artistName) artistName.textContent = state.music.title || 'Für Elise';
-  if (audioPlayer && state.music.audio_url) audioPlayer.src = state.music.audio_url;
+  if (audioPlayer && state.music.audio_url) audioPlayer.src = resolveUrl(state.music.audio_url);
 }
 
 function renderSettings() {
@@ -255,7 +261,7 @@ function renderSettings() {
 
   if (state.settings.resume_url) {
     const resumeLink = document.getElementById('resume-link');
-    if (resumeLink) resumeLink.href = state.settings.resume_url;
+    if (resumeLink) resumeLink.href = resolveUrl(state.settings.resume_url);
   }
 
   if (state.settings.theme_color) {

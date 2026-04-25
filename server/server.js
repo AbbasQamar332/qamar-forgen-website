@@ -1,7 +1,9 @@
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const multer = require('multer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +15,14 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Static files for uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Multer error handler
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError || err.message?.toLowerCase().includes('file')) {
+    return res.status(400).json({ error: err.message });
+  }
+  next(err);
+});
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));

@@ -3,6 +3,12 @@
 ======================================== */
 const API_BASE = 'http://localhost:3000/api';
 
+function resolveUrl(url) {
+  if (!url) return url;
+  if (url.startsWith('/uploads/')) return `http://localhost:3000${url}`;
+  return url;
+}
+
 let authToken = localStorage.getItem('adminToken');
 let currentSection = 'hero';
 
@@ -212,7 +218,7 @@ function renderSkillsTable(skills) {
   const tbody = document.querySelector('#skills-table tbody');
   tbody.innerHTML = skills.map(s => `
     <tr>
-      <td><img src="${s.icon_url}" class="img-preview" alt="${s.name}" /></td>
+      <td><img src="${resolveUrl(s.icon_url)}" class="img-preview" alt="${s.name}" /></td>
       <td>${s.name}</td>
       <td>${s.category}</td>
       <td>${s.display_order}</td>
@@ -227,7 +233,7 @@ function renderProjectsTable(projects) {
   const tbody = document.querySelector('#projects-table tbody');
   tbody.innerHTML = projects.map(p => `
     <tr>
-      <td><img src="${p.image_url}" class="img-preview" alt="${p.title}" /></td>
+      <td><img src="${resolveUrl(p.image_url)}" class="img-preview" alt="${p.title}" /></td>
       <td>${p.title}</td>
       <td>${p.live_url ? '<a href="' + p.live_url + '" target="_blank">Link</a>' : '—'}</td>
       <td><span class="badge ${p.is_active ? 'badge-success' : 'badge-inactive'}">${p.is_active ? 'Active' : 'Inactive'}</span></td>
@@ -256,7 +262,7 @@ function renderHobbiesTable(hobbies) {
   const tbody = document.querySelector('#hobbies-table tbody');
   tbody.innerHTML = hobbies.map(h => `
     <tr>
-      <td><img src="${h.image_url}" class="img-preview" alt="${h.title}" /></td>
+      <td><img src="${resolveUrl(h.image_url)}" class="img-preview" alt="${h.title}" /></td>
       <td>${h.title}</td>
       <td>${h.display_order}</td>
       <td>
